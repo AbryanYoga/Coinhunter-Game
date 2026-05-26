@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinHunter Asset Generator - Placeholder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .asset-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        canvas {
+            border: 2px solid #ddd;
+            margin: 10px;
+            background: white;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+        .warning {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 CoinHunter Asset Generator</h1>
+        
+        <div class="info">
+            <strong>ℹ️ Info:</strong> Tool ini membuat placeholder assets sederhana untuk testing game Anda. 
+            Untuk game final, gunakan assets profesional dari designer atau download dari sumber gratis seperti OpenGameArt.org
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Catatan:</strong> Klik tombol "Download" di bawah setiap canvas untuk menyimpan gambar. 
+            Simpan dengan nama file yang sesuai (lihat README.md).
+        </div>
+
+        <!-- Background -->
+        <div class="asset-section">
+            <h2>1. Background (BG.png) - 1024x768</h2>
+            <canvas id="bg" width="1024" height="768"></canvas>
+            <br>
+            <button onclick="downloadCanvas('bg', 'BG.png')">Download BG.png</button>
+        </div>
+
+        <!-- Button Play -->
+        <div class="asset-section">
+            <h2>2. Button Play (ButtonPlay.png) - 200x80</h2>
+            <canvas id="btnPlay" width="200" height="80"></canvas>
+            <br>
+            <button onclick="downloadCanvas('btnPlay', 'ButtonPlay.png')">Download ButtonPlay.png</button>
+        </div>
+
+        <!-- Game Over -->
+        <div class="asset-section">
+            <h2>3. Game Over (GameOver.png) - 400x150</h2>
+            <canvas id="gameOver" width="400" height="150"></canvas>
+            <br>
+            <button onclick="downloadCanvas('gameOver', 'GameOver.png')">Download GameOver.png</button>
+        </div>
+
+        <!-- Coin -->
+        <div class="asset-section">
+            <h2>4. Coin (Koin.png) - 40x40</h2>
+            <canvas id="coin" width="40" height="40"></canvas>
+            <br>
+            <button onclick="downloadCanvas('coin', 'Koin.png')">Download Koin.png</button>
+        </div>
+
+        <!-- Enemies -->
+        <div class="asset-section">
+            <h2>5. Enemies (Musuh01.png, Musuh02.png, Musuh03.png) - 50x50</h2>
+            <canvas id="enemy1" width="50" height="50"></canvas>
+            <canvas id="enemy2" width="50" height="50"></canvas>
+            <canvas id="enemy3" width="50" height="50"></canvas>
+            <br>
+            <button onclick="downloadCanvas('enemy1', 'Musuh01.png')">Download Musuh01.png</button>
+            <button onclick="downloadCanvas('enemy2', 'Musuh02.png')">Download Musuh02.png</button>
+            <button onclick="downloadCanvas('enemy3', 'Musuh03.png')">Download Musuh03.png</button>
+        </div>
+
+        <!-- Coin Panel -->
+        <div class="asset-section">
+            <h2>6. Coin Panel (PanelCoin.png) - 150x60</h2>
+            <canvas id="coinPanel" width="150" height="60"></canvas>
+            <br>
+            <button onclick="downloadCanvas('coinPanel', 'PanelCoin.png')">Download PanelCoin.png</button>
+        </div>
+
+        <!-- Ground Tile -->
+        <div class="asset-section">
+            <h2>7. Ground Tile (Tile50.png) - 50x50</h2>
+            <canvas id="tile" width="50" height="50"></canvas>
+            <br>
+            <button onclick="downloadCanvas('tile', 'Tile50.png')">Download Tile50.png</button>
+        </div>
+
+        <!-- Character Spritesheet -->
+        <div class="asset-section">
+            <h2>8. Character Spritesheet (CharaSpriteAnim.png) - 448x93</h2>
+            <p>10 frames @ 44.8x93 pixels per frame</p>
+            <canvas id="charSprite" width="448" height="93"></canvas>
+            <br>
+            <button onclick="downloadCanvas('charSprite', 'CharaSpriteAnim.png')">Download CharaSpriteAnim.png</button>
+        </div>
+
+        <div class="info">
+            <h3>📁 Langkah Selanjutnya:</h3>
+            <ol>
+                <li>Download semua gambar dengan klik tombol di atas</li>
+                <li>Simpan ke folder <code>Assets/images/</code></li>
+                <li>Untuk audio, download dari <a href="https://freesound.org" target="_blank">Freesound.org</a> atau buat sendiri</li>
+                <li>Simpan audio ke folder <code>Assets/audio/</code></li>
+                <li>Jalankan game Anda!</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // Background
+        const bgCanvas = document.getElementById('bg');
+        const bgCtx = bgCanvas.getContext('2d');
+        const gradient = bgCtx.createLinearGradient(0, 0, 0, 768);
+        gradient.addColorStop(0, '#87CEEB');
+        gradient.addColorStop(1, '#98D8E8');
+        bgCtx.fillStyle = gradient;
+        bgCtx.fillRect(0, 0, 1024, 768);
+        
+        // Add clouds
+        bgCtx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+        bgCtx.beginPath();
+        bgCtx.arc(200, 150, 50, 0, Math.PI * 2);
+        bgCtx.arc(250, 150, 60, 0, Math.PI * 2);
+        bgCtx.arc(300, 150, 50, 0, Math.PI * 2);
+        bgCtx.fill();
+        
+        bgCtx.beginPath();
+        bgCtx.arc(700, 250, 50, 0, Math.PI * 2);
+        bgCtx.arc(750, 250, 60, 0, Math.PI * 2);
+        bgCtx.arc(800, 250, 50, 0, Math.PI * 2);
+        bgCtx.fill();
+
+        // Button Play
+        const btnCanvas = document.getElementById('btnPlay');
+        const btnCtx = btnCanvas.getContext('2d');
+        btnCtx.fillStyle = '#4CAF50';
+        btnCtx.fillRect(0, 0, 200, 80);
+        btnCtx.strokeStyle = '#2E7D32';
+        btnCtx.lineWidth = 4;
+        btnCtx.strokeRect(2, 2, 196, 76);
+        btnCtx.fillStyle = 'white';
+        btnCtx.font = 'bold 32px Arial';
+        btnCtx.textAlign = 'center';
+        btnCtx.textBaseline = 'middle';
+        btnCtx.fillText('PLAY', 100, 40);
+
+        // Game Over
+        const goCanvas = document.getElementById('gameOver');
+        const goCtx = goCanvas.getContext('2d');
+        goCtx.fillStyle = '#FF5252';
+        goCtx.font = 'bold 48px Arial';
+        goCtx.textAlign = 'center';
+        goCtx.textBaseline = 'middle';
+        goCtx.strokeStyle = '#000';
+        goCtx.lineWidth = 4;
+        goCtx.strokeText('GAME OVER', 200, 75);
+        goCtx.fillText('GAME OVER', 200, 75);
+
+        // Coin
+        const coinCanvas = document.getElementById('coin');
+        const coinCtx = coinCanvas.getContext('2d');
+        const coinGradient = coinCtx.createRadialGradient(20, 20, 5, 20, 20, 20);
+        coinGradient.addColorStop(0, '#FFD700');
+        coinGradient.addColorStop(1, '#FFA500');
+        coinCtx.fillStyle = coinGradient;
+        coinCtx.beginPath();
+        coinCtx.arc(20, 20, 18, 0, Math.PI * 2);
+        coinCtx.fill();
+        coinCtx.strokeStyle = '#FF8C00';
+        coinCtx.lineWidth = 2;
+        coinCtx.stroke();
+        coinCtx.fillStyle = '#FFA500';
+        coinCtx.font = 'bold 20px Arial';
+        coinCtx.textAlign = 'center';
+        coinCtx.textBaseline = 'middle';
+        coinCtx.fillText('$', 20, 20);
+
+        // Enemy 1 (Red)
+        const e1Canvas = document.getElementById('enemy1');
+        const e1Ctx = e1Canvas.getContext('2d');
+        e1Ctx.fillStyle = '#FF5252';
+        e1Ctx.beginPath();
+        e1Ctx.arc(25, 25, 20, 0, Math.PI * 2);
+        e1Ctx.fill();
+        e1Ctx.fillStyle = 'white';
+        e1Ctx.beginPath();
+        e1Ctx.arc(18, 20, 5, 0, Math.PI * 2);
+        e1Ctx.arc(32, 20, 5, 0, Math.PI * 2);
+        e1Ctx.fill();
+        e1Ctx.fillStyle = 'black';
+        e1Ctx.beginPath();
+        e1Ctx.arc(18, 20, 2, 0, Math.PI * 2);
+        e1Ctx.arc(32, 20, 2, 0, Math.PI * 2);
+        e1Ctx.fill();
+
+        // Enemy 2 (Blue)
+        const e2Canvas = document.getElementById('enemy2');
+        const e2Ctx = e2Canvas.getContext('2d');
+        e2Ctx.fillStyle = '#2196F3';
+        e2Ctx.fillRect(5, 5, 40, 40);
+        e2Ctx.fillStyle = 'white';
+        e2Ctx.beginPath();
+        e2Ctx.arc(18, 20, 5, 0, Math.PI * 2);
+        e2Ctx.arc(32, 20, 5, 0, Math.PI * 2);
+        e2Ctx.fill();
+        e2Ctx.fillStyle = 'black';
+        e2Ctx.beginPath();
+        e2Ctx.arc(18, 20, 2, 0, Math.PI * 2);
+        e2Ctx.arc(32, 20, 2, 0, Math.PI * 2);
+        e2Ctx.fill();
+
+        // Enemy 3 (Green)
+        const e3Canvas = document.getElementById('enemy3');
+        const e3Ctx = e3Canvas.getContext('2d');
+        e3Ctx.fillStyle = '#4CAF50';
+        e3Ctx.beginPath();
+        e3Ctx.moveTo(25, 5);
+        e3Ctx.lineTo(45, 45);
+        e3Ctx.lineTo(5, 45);
+        e3Ctx.closePath();
+        e3Ctx.fill();
+        e3Ctx.fillStyle = 'white';
+        e3Ctx.beginPath();
+        e3Ctx.arc(18, 25, 5, 0, Math.PI * 2);
+        e3Ctx.arc(32, 25, 5, 0, Math.PI * 2);
+        e3Ctx.fill();
+        e3Ctx.fillStyle = 'black';
+        e3Ctx.beginPath();
+        e3Ctx.arc(18, 25, 2, 0, Math.PI * 2);
+        e3Ctx.arc(32, 25, 2, 0, Math.PI * 2);
+        e3Ctx.fill();
+
+        // Coin Panel
+        const cpCanvas = document.getElementById('coinPanel');
+        const cpCtx = cpCanvas.getContext('2d');
+        cpCtx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+        cpCtx.fillRect(0, 0, 150, 60);
+        cpCtx.strokeStyle = '#FFD700';
+        cpCtx.lineWidth = 3;
+        cpCtx.strokeRect(2, 2, 146, 56);
+        const cpGradient = cpCtx.createRadialGradient(30, 30, 5, 30, 30, 15);
+        cpGradient.addColorStop(0, '#FFD700');
+        cpGradient.addColorStop(1, '#FFA500');
+        cpCtx.fillStyle = cpGradient;
+        cpCtx.beginPath();
+        cpCtx.arc(30, 30, 15, 0, Math.PI * 2);
+        cpCtx.fill();
+
+        // Ground Tile
+        const tileCanvas = document.getElementById('tile');
+        const tileCtx = tileCanvas.getContext('2d');
+        tileCtx.fillStyle = '#8B4513';
+        tileCtx.fillRect(0, 0, 50, 50);
+        tileCtx.fillStyle = '#A0522D';
+        tileCtx.fillRect(0, 0, 25, 25);
+        tileCtx.fillRect(25, 25, 25, 25);
+        tileCtx.strokeStyle = '#654321';
+        tileCtx.lineWidth = 2;
+        tileCtx.strokeRect(0, 0, 50, 50);
+
+        // Character Spritesheet (simplified)
+        const charCanvas = document.getElementById('charSprite');
+        const charCtx = charCanvas.getContext('2d');
+        
+        function drawChar(x, y, color) {
+            // Head
+            charCtx.fillStyle = '#FFD700';
+            charCtx.beginPath();
+            charCtx.arc(x + 22, y + 20, 12, 0, Math.PI * 2);
+            charCtx.fill();
+            
+            // Body
+            charCtx.fillStyle = color;
+            charCtx.fillRect(x + 12, y + 32, 20, 30);
+            
+            // Arms
+            charCtx.fillRect(x + 5, y + 35, 8, 20);
+            charCtx.fillRect(x + 32, y + 35, 8, 20);
+            
+            // Legs
+            charCtx.fillRect(x + 14, y + 62, 8, 25);
+            charCtx.fillRect(x + 24, y + 62, 8, 25);
+            
+            // Eyes
+            charCtx.fillStyle = 'black';
+            charCtx.beginPath();
+            charCtx.arc(x + 18, y + 18, 2, 0, Math.PI * 2);
+            charCtx.arc(x + 26, y + 18, 2, 0, Math.PI * 2);
+            charCtx.fill();
+        }
+        
+        // Draw 10 frames
+        for (let i = 0; i < 10; i++) {
+            const colors = ['#FF5252', '#2196F3', '#4CAF50', '#FF9800', '#9C27B0'];
+            drawChar(i * 44.8, 0, colors[i % colors.length]);
+        }
+
+        // Download function
+        function downloadCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
